@@ -36,7 +36,7 @@ const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 
-const EVENT_ID = "inventarium-current";
+const EVENT_ID = "inventarium-2026";
 
 // CONNECT VISITOR
 async function connectVisitor() {
@@ -65,7 +65,7 @@ async function saveProjectScore(projectId, newScore) {
     throw new Error("Invalid project score.");
   }
 
-  const visitorRef = doc(db, "leaderboard", user.uid);
+  const visitorRef = doc(db, "events", EVENT_ID, "leaderboard", user.uid);
   const snapshot = await getDoc(visitorRef);
 
   if (!snapshot.exists()) {
@@ -133,7 +133,7 @@ window.subscribeLeaderboard = function(callback) {
     if (!leaderboardReady || !visitorReady) return;
 
     const higherScoresQuery = query(
-      collection(db, "leaderboard"),
+      collection(db, "events", EVENT_ID, "leaderboard"),
       where("totalPoints", ">", visitorPoints)
     );
 
@@ -150,7 +150,7 @@ window.subscribeLeaderboard = function(callback) {
 
   // Listen to the top 10 visitors.
   const leaderboardQuery = query(
-    collection(db, "leaderboard"),
+    collection(db, "events", EVENT_ID, "leaderboard"),
     orderBy("totalPoints", "desc"),
     limit(10)
   );
@@ -179,7 +179,7 @@ window.subscribeLeaderboard = function(callback) {
   );
 
   // Listen to the current visitor's own score.
-  const visitorRef = doc(db, "leaderboard", user.uid);
+  const visitorRef = doc(db, "events", EVENT_ID, "leaderboard", user.uid);
 
   const unsubscribeVisitor = onSnapshot(
     visitorRef,
@@ -209,19 +209,40 @@ window.subscribeLeaderboard = function(callback) {
 
 
 // INITIALIZE VISITOR AND WELCOME SCREEN
-window.firebaseReady = (async function () {
-  const startButton = document.getElementById("startButton");
-  const nicknameInput = document.getElementById("nicknameInput");
-  const welcomeError = document.getElementById("welcomeError");
-  const welcomeScreen = document.getElementById("welcomeScreen");
+const startButton = document.getElementById("startButton");
+const nicknameInput = document.getElementById("nicknameInput");
+const welcomeError = document.getElementById("welcomeError");
+const welcomeScreen = document.getElementById("welcomeScreen");
 
+const mainMenu = document.getElementById("mainMenu");
+const nicknameScreen = document.getElementById("nicknameScreen");
+
+const showNicknameButton =
+  document.getElementById("showNicknameButton");
+
+const backToMenuButton =
+  document.getElementById("backToMenuButton");
+  
+// START MENU NAVIGATION
+
+showNicknameButton.addEventListener("click", function () {
+  mainMenu.style.display = "none";
+  nicknameScreen.style.display = "block";
+});
+
+backToMenuButton.addEventListener("click", function () {
+  nicknameScreen.style.display = "none";
+  mainMenu.style.display = "block";
+  welcomeError.textContent = "";
+});
   try {
     const user = await connectVisitor();
 
     console.log("Firebase connected!");
     console.log("Visitor ID:", user.uid);
+    showNicknameButton.disabled = false;
 
-    const visitorRef = doc(db, "leaderboard", user.uid);
+    const visitorRef = doc(db, "events", EVENT_ID, "leaderboard", user.uid);
     const visitorSnapshot = await getDoc(visitorRef);
 
     if (visitorSnapshot.exists()) {
@@ -230,7 +251,7 @@ window.firebaseReady = (async function () {
     }
 
     startButton.disabled = false;
-    startButton.textContent = "Comienza a explorar";
+    startButton.textContent = "Comenzar a jugar";
 
     startButton.addEventListener("click", async function () {
       const nickname = nicknameInput.value.trim();
@@ -274,7 +295,7 @@ window.firebaseReady = (async function () {
           "No se pudo guardar el nombre de usuario. Por favor, inténtalo de nuevo.";
 
         startButton.disabled = false;
-        startButton.textContent = "Comienza a explorar";
+        startButton.textContent = "Cargando...";
       }
     });
 
@@ -284,4 +305,3 @@ window.firebaseReady = (async function () {
     welcomeError.textContent =
       "Could not connect. Please refresh and try again.";
   }
-})();

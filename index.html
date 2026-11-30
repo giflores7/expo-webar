@@ -21,26 +21,94 @@
 
 <body>
 
+
 <div id="welcomeScreen">
   <div class="welcomeCard">
-    <h1>¡Bienvenido a Inventarium!</h1>
-    <p>Elige un nombre de usuario para unirte a la leaderboard.</p>
 
-    <input
-      type="text"
-      id="nicknameInput"
-      placeholder="Nombre de usuario"
-      maxlength="20"
-      autocomplete="nickname"
-    >
+    <div id="mainMenu">
+      <h1>¡Bienvenido a Inventarium!</h1>
+      <p>Descubre los proyectos, juega y gana puntos.</p>
 
-    <button id="startButton" disabled>
-      Loading...
-    </button>
+      <button id="showNicknameButton" disabled>
+        Comienza a jugar
+      </button>
 
-    <p id="welcomeError"></p>
+      <button id="menuLeaderboardButton">
+        Leaderboard 🏆
+      </button>
+
+      <button id="instructionsButton">
+        Como jugar ℹ️ 
+      </button>
+    </div>
+
+    <div id="nicknameScreen" style="display:none;">
+      <h2>Elige tu nombre de usuario</h2>
+      <p>Introduce un nombre para unirte al tablero de líderes de la exposición.</p>
+
+      <input
+        type="text"
+        id="nicknameInput"
+        placeholder="Your nickname"
+        maxlength="20"
+        autocomplete="nickname"
+      >
+
+      <button id="startButton" disabled>
+        Cargando...
+      </button>
+
+      <button id="backToMenuButton">
+        Volver
+      </button>
+
+      <p id="welcomeError"></p>
+    </div>
+    
+    <div id="instructionsScreen" style="display:none;">
+      <div class="instructionCard">
+        <h2>Como jugar</h2>
+     <p>Explora la exposición y descubre lo que cada proyecto tiene para ofrecer!</p>
+
+    <div class="instructionStep">
+     <h3>1. 🔎 Explora</h3>
+     <p>Encuentra un proyecto interesante en la exposición.</p>
+    </div>
+
+    <div class="instructionStep">
+      <h3>2. 📷 Escanea</h3>
+      <p>Apunta tu cámara al marcador de imagen del proyecto para revelar su modelo 3D.</p>
+    </div>
+
+    <div class="instructionStep">
+     <h3>3. 👆 Interactua</h3>
+     <p>Toca el modelo 3D virtual para abrir su reto.
+    </div>
+
+    <div class="instructionStep">
+     <h3>4. ⭐ Gana puntos</h3>
+     <p>Responde las preguntas correctamente y sube en el ranking!</p>
+    </div>
+
+    <ul class="color-list">
+      <h3>Diferentes colores, diferentes valores</h3>
+      <li style="--color: #522A6F;">+10 puntos</li>
+      <li style="--color: #DDAAFF;">+15 puntos</li>
+      <li style="--color: #FBCF4F;">+20 puntos</li>
+      <li style="--color: #F29CB7;">+25 puntos</li>
+    </ul>
+
+   <button id="backFromInstructionsButton">
+    Regresar al menu principal
+   </button>
+    </div>
+  </div>
+     
+
+
   </div>
 </div>
+
 
 <a-scene
   mindar-image="imageTargetSrc: ./assets/targets/targets.mind; maxTrack: 1;"
@@ -105,6 +173,9 @@
 
 <button id="leaderboardButton">
 Leaderboard 🏆 
+</button>
+<button id="mainMenuButton">
+  ☰ Main menu
 </button>
 
 <div id="leaderboardOverlay">
