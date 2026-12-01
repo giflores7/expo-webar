@@ -1,4 +1,4 @@
-    
+  
     body {
       margin: 0;
       overflow: hidden;
@@ -114,8 +114,8 @@
   padding: 14px;
   border: none;
   border-radius: 10px;
-  background: linear-gradient(to right, #f29cb7, 60%, #522a6f);
-  color: #FAEADD;
+  background: linear-gradient(to right, #FBCF4F, 60%, #F29CB7);
+  color: #522A6F;
   font-family: 'Trebuchet MS', sans-serif;
   font-size: 15px;
   cursor: pointer;
@@ -195,8 +195,8 @@
   padding: 14px;
   border: none;
   border-radius: 8px;
-  background: linear-gradient(to right, #f29cb7, 60%, #522a6f);
-  color: #FAEADD;
+  background: linear-gradient(to right, #FBCF4F, 60%, #F29CB7);
+  color: #522A6F;
   font-family: 'Trebuchet MS', sans-serif;
   font-size: 16px;
   cursor: pointer;
@@ -208,8 +208,8 @@
   padding: 14px;
   border: none;
   border-radius: 8px;
-  background: linear-gradient(to right, #FBCF4F, 60%, #F29CB7);
-  color: #522A6F;
+  background: linear-gradient(to right, #522A6F, 60%, #ddaaff);
+  color: #FAEADD;
   font-family: 'Trebuchet MS', sans-serif;
   font-size: 16px;
   cursor: pointer;
@@ -223,7 +223,7 @@
   border-radius: 8px;
   background: linear-gradient(to right, #522A6F, 60%, #ddaaff);
   font-family: 'Trebuchet MS', sans-serif;
-  color: #faeadd;
+  color: #FAEADD;
   font-size: 16px;
   cursor: pointer;
   margin-top: 10px;
@@ -237,7 +237,7 @@
   margin: 15px 0;
   border: 1px solid #522A6F;
   border-radius: 8px;
-  background: #FBCF4F;
+  background: #ddaaff;
   font-size: 16px;
 }
 
@@ -246,8 +246,8 @@
   padding: 14px;
   border: none;
   border-radius: 8px;
-  background: linear-gradient(to right, #f29cb7, 60%, #522a6f);
-  color: #FAEADD;
+  background: linear-gradient(to right, #FBCF4F, 60%, #F29CB7);
+  color: #522A6F;
   font-family: 'Trebuchet MS', sans-serif;
   font-size: 16px;
   cursor: pointer;
@@ -321,7 +321,9 @@
   right: 12px;
   border: none;
   background: transparent;
+  color:#222023;
   font-size: 22px;
+  font-weight: bold;
   cursor: pointer;
 }
 
@@ -419,7 +421,7 @@
   padding: 14px;
   border: none;
   border-radius: 10px;
- background: linear-gradient(to right, #ddaaff, 60%, #f29cb7);
+ background: linear-gradient(to right, #FBCF4F, 60%, #F29CB7);
   color: #222023;
   font-family: 'Trebuchet MS', sans-serif;
   font-size: 15px;
@@ -437,8 +439,8 @@
   border: none;
   border-radius: 25px;
 
-  background: linear-gradient(to right, #ddaaff, 60%, #f29cb7);
-  color: #222023;
+  background: linear-gradient(to right, #522A6F, 60%, #ddaaff);
+  color: #FAEADD;
 
   font-size: 13px;
   font-weight: bold;
@@ -449,8 +451,8 @@
   padding: 14px;
   border: none;
   border-radius: 10px;
-  background: linear-gradient(to right, #ddaaff, 60%, #f29cb7);
-  color: #222023;
+  background: linear-gradient(to right, #FBCF4F, 60%, #F29CB7);
+  color: #522A6F;
   font-family: 'Trebuchet MS', sans-serif;
   font-size: 15px;
   cursor: pointer;
