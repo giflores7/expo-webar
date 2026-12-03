@@ -200,9 +200,7 @@ async function finishQuiz() {
   const maximumScore = getMaximumScore(currentProject);
 
   completionMessage.textContent =
-    "Ganaste " + currentScore + " de " +
-    maximumScore + " puntos posibles. Tu mejor puntuación para este proyecto es " +
-    bestScore + " puntos.";
+    "Ganaste " + currentScore +" puntos.";
 
   quizCard.style.display = "none";
   completionScreen.style.display = "block";
@@ -248,9 +246,6 @@ nextButton.addEventListener("click", function() {
 function closeQuiz() {
   overlay.style.display = "none";
 }
-
-document.getElementById("closeQuiz")
-  .addEventListener("click", closeQuiz);
 
 document.getElementById("finishButton")
   .addEventListener("click", closeQuiz);
@@ -300,7 +295,38 @@ updateProgress();
 // LEADERBOARD INTERFACE
 const leaderboardButton =
   document.getElementById("leaderboardButton");
+  const welcomeScreen =
+  document.getElementById("welcomeScreen");
 
+let returnToWelcomeAfterLeaderboard = false;
+
+const mainMenu =
+document.getElementById("mainMenu");
+
+// RETURN TO MAIN MENU
+
+const mainMenuButton =
+  document.getElementById("mainMenuButton");
+
+const nicknameScreen =
+  document.getElementById("nicknameScreen");
+
+mainMenuButton.addEventListener("click", function () {
+
+  // Show the welcome screen
+  welcomeScreen.style.display = "";
+
+  // Make sure the main menu is visible
+  mainMenu.style.display = "block";
+
+  document.getElementById("showNicknameButton").textContent =
+  "Regresar al juego";
+
+  // Hide other menu screens
+  nicknameScreen.style.display = "none";
+  instructionsScreen.style.display = "none";
+
+});
 const leaderboardOverlay =
   document.getElementById("leaderboardOverlay");
 
@@ -317,6 +343,27 @@ const leaderboardYourRank =
   document.getElementById("leaderboardYourRank");
 
 let stopLeaderboardListener = null;
+
+// INSTRUCTIONS SCREEN
+
+const instructionsButton =
+  document.getElementById("instructionsButton");
+
+const instructionsScreen =
+  document.getElementById("instructionsScreen");
+
+const backFromInstructionsButton =
+  document.getElementById("backFromInstructionsButton");
+
+instructionsButton.addEventListener("click", function () {
+  mainMenu.style.display = "none";
+  instructionsScreen.style.display = "block";
+});
+
+backFromInstructionsButton.addEventListener("click", function () {
+  instructionsScreen.style.display = "none";
+  mainMenu.style.display = "block";
+});
 
 // OPEN LEADERBOARD
 leaderboardButton.addEventListener("click", function() {
@@ -422,15 +469,29 @@ leaderboardButton.addEventListener("click", function() {
   );
 });
 
+
+
 // CLOSE LEADERBOARD
-closeLeaderboard.addEventListener("click", function() {
+
+function closeLeaderboardScreen() {
   leaderboardOverlay.style.display = "none";
+
+  if (returnToWelcomeAfterLeaderboard) {
+    welcomeScreen.style.display = "";
+    returnToWelcomeAfterLeaderboard = false;
+  }
+}
+
+closeLeaderboard.addEventListener("click", function() {
+  closeLeaderboardScreen();
 });
 
 // CLOSE WHEN TAPPING OUTSIDE THE CARD
+
 leaderboardOverlay.addEventListener("click", function(event) {
   if (event.target === leaderboardOverlay) {
-    leaderboardOverlay.style.display = "none";
+    closeLeaderboardScreen();
   }
 });
+
 
