@@ -203,6 +203,18 @@
   margin-top: 10px;
 }
 
+#menuLeaderboardButton {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(to right, #522A6F, 60%, #ddaaff);
+  color: #FAEADD;
+  font-family: 'Trebuchet MS', sans-serif;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
 
 #instructionsButton {
   width: 100%;
