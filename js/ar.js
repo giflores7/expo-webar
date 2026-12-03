@@ -200,9 +200,7 @@ async function finishQuiz() {
   const maximumScore = getMaximumScore(currentProject);
 
   completionMessage.textContent =
-    "Ganaste " + currentScore + " de " +
-    maximumScore + " puntos posibles. Tu mejor puntuación para este proyecto es " +
-    bestScore + " puntos.";
+    "Ganaste " + currentScore +" puntos.";
 
   quizCard.style.display = "none";
   completionScreen.style.display = "block";
@@ -248,9 +246,6 @@ nextButton.addEventListener("click", function() {
 function closeQuiz() {
   overlay.style.display = "none";
 }
-
-document.getElementById("closeQuiz")
-  .addEventListener("click", closeQuiz);
 
 document.getElementById("finishButton")
   .addEventListener("click", closeQuiz);
@@ -324,6 +319,9 @@ mainMenuButton.addEventListener("click", function () {
   // Make sure the main menu is visible
   mainMenu.style.display = "block";
 
+  document.getElementById("showNicknameButton").textContent =
+  "Regresar al juego";
+
   // Hide other menu screens
   nicknameScreen.style.display = "none";
   instructionsScreen.style.display = "none";
@@ -345,19 +343,6 @@ const leaderboardYourRank =
   document.getElementById("leaderboardYourRank");
 
 let stopLeaderboardListener = null;
-
-// OPEN LEADERBOARD FROM MAIN MENU
-
-const menuLeaderboardButton =
-  document.getElementById("menuLeaderboardButton");
-
-menuLeaderboardButton.addEventListener("click", function () {
-  returnToWelcomeAfterLeaderboard = true;
-
-  welcomeScreen.style.display = "none";
-
-  leaderboardButton.click();
-});
 
 // INSTRUCTIONS SCREEN
 

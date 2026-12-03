@@ -12,8 +12,8 @@ window.PROJECTS = [
         question: "¿Cuál es el propósito de este proyecto?",
         points: 10,
         answers: [
-          { text: "Ser modular y adaptarse al usuario", correct: true },
-          { text: "Ser una familia de luminarias", correct: false },
+          { text: "Ser modular y adaptarse al usuario", correct: false },
+          { text: "Ser una familia de luminarias", correct: true },
           { text: "Crear una experiencia usando realidad extendida", correct: false }
         ],
         explanation: "¡Correcto! Buen trabajo."
@@ -33,8 +33,8 @@ window.PROJECTS = [
         question: "¿Quién era el socio formador de esta materia?",
         points: 15,
         answers: [
-          { text: "Mostla", correct: false },
-          { text: "No tenían socio formador", correct: true },
+          { text: "Mostla", correct: true },
+          { text: "No tenían socio formador", correct: false },
           { text: "Betterware", correct: false }
         ],
         explanation: "¡Correcto! Buen trabajo."
@@ -53,9 +53,9 @@ window.PROJECTS = [
         question: "¿Cuántos materiales diferentes tiene este prototipo?",
         points: 20,
         answers: [
-          { text: "2", correct: true },
           { text: "5", correct: false },
-          { text: "3", correct: false }
+          { text: "3", correct: false },
+          { text: "2", correct: true }
         ],
         explanation: "¡Correcto! Buen trabajo."
       }
@@ -73,8 +73,8 @@ window.PROJECTS = [
         question: "¿El estudiante de este proyecto es de diseño visual o diseño de producto?",
         points: 25,
         answers: [
-          { text: "Diseño visual", correct: true },
-          { text: "Diseño de producto", correct: false },
+          { text: "Diseño visual", correct: false },
+          { text: "Diseño de producto", correct: true },
           { text: "Aun no han seleccionado especialización", correct: false }
         ],
         explanation: "¡Correcto! Buen trabajo."
@@ -94,8 +94,8 @@ window.PROJECTS = [
         points: 10,
         answers: [
           { text: "Niños", correct: false },
-          { text: "Cocineros profesionales", correct: true },
-          { text: "Jardineros", correct: false }
+          { text: "Jardineros", correct: false },
+          { text: "Cocineros", correct: true }
         ],
         explanation: "¡Correcto! Buen trabajo."
       }
@@ -133,8 +133,8 @@ window.PROJECTS = [
         question: "¿Cuál es el material principal de este prototipo?",
         points: 20,
         answers: [
-          { text: "Madera", correct: true },
           { text: "Metal", correct: false },
+          { text: "Madera", correct: true },
           { text: "Tela", correct: false }
         ],
         explanation: "¡Correcto! Buen trabajo."

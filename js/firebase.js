@@ -226,8 +226,17 @@ const backToMenuButton =
 // START MENU NAVIGATION
 
 showNicknameButton.addEventListener("click", function () {
+
+  // If the visitor has already registered, return directly to the game.
+  if (window.currentVisitor) {
+    welcomeScreen.style.display = "none";
+    return;
+  }
+
+  // Otherwise, show the nickname registration screen.
   mainMenu.style.display = "none";
   nicknameScreen.style.display = "block";
+
 });
 
 backToMenuButton.addEventListener("click", function () {
